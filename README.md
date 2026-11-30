@@ -1,3 +1,5 @@
+When reporting bugs check the [known issues page](known_issues.md) first. Then if your issue has not already been reported, [report it here](https://github.com/RS3-Dev/BankTags/issues).
+
 # Bank Tags
 
 Bank Tags lets you group bank items into named tags and arrange them into your own layouts. An item can belong to more than one tag. Tags are views of your bank: removing an item from a tag does **not** destroy or withdraw the bank item.
