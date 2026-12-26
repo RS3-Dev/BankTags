@@ -20,9 +20,19 @@ function SelectMode:Tag()
     return self.session ~= nil and self.session.tag or nil
 end
 
--- Return the left-click entry's label for the session's tag
-function SelectMode:Label()
-    return "Add to " .. Text.plain(Text.titleCase(self.app.store:GetTagName(self.session.tag)))
+-- Prefer removing an unsorted copy before changing the arranged layout.
+function SelectMode:SelectedSlot(objectID)
+    local items = self.app.store:GetTaggedItems(self:Tag())
+    for index = #items, 1, -1 do
+        if items[index].objectID == objectID then return items[index].layoutKey end
+    end
+    return nil
+end
+
+-- Describe what clicking this item will do.
+function SelectMode:Label(objectID)
+    local action = self:SelectedSlot(objectID) ~= nil and "Remove from " or "Add to "
+    return action .. Text.plain(Text.titleCase(self.app.store:GetTagName(self.session.tag)))
 end
 
 -- Start or stop choosing items for a tag
@@ -49,10 +59,15 @@ function SelectMode:Start(tag)
     return true
 end
 
--- Add a picked item to the session's tag
+-- Toggle one copy, keeping deliberate duplicate placements available elsewhere.
 function SelectMode:Picked(session, objectID)
     if self.session ~= session then return end
-    self.app:AddItemToTag(session.tag, objectID)
+    local layoutKey = self:SelectedSlot(objectID)
+    if layoutKey ~= nil then
+        if self.app:RemoveFromTag(session.tag, layoutKey) then self.app:ShowStatus(nil) end
+    else
+        self.app:AddItemToTag(session.tag, objectID)
+    end
 end
 
 -- End select mode now

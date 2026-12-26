@@ -23,13 +23,13 @@ Opening an empty tag list offers an eight-step tutorial, starting with **New Tag
 
 ## Add several bank items
 
-Right-click a tag and choose **Select items**. Click bank, inventory, or worn-equipment items to add them to that tag. Selected items receive a gold outline in each panel. Click **Done** in the sidebar to finish. Select mode works in any bank tab.
+Right-click a tag and choose **Select items**. Click bank, inventory, or worn-equipment items to add them to that tag. Click an item already in the tag to remove one copy. Selected items receive a gold outline in each panel. Click **Done** in the sidebar to finish. Select mode works in any bank tab.
 
-Items already in the tag have a gold outline during select mode. Adding another copy outlines its next available stack, with stocked stacks before placeholders. Leaving select mode restores the items' normal appearance.
+Items already in the tag have a gold outline during select mode, with stocked stacks before placeholders. If a tag has several copies, each click removes one, starting with Unsorted copies before positioned copies. Leaving select mode restores the items' normal appearance.
 
 You can also drag a bank item onto a tag's row in the sidebar to add it to that tag.
 
-A tag lists items, not particular stacks. Clicking an item already in the tag adds another layout slot. Items that stack in the bank show the same stack in every slot. Other repeated items use their next available stack, with stocked stacks before placeholders; extra slots show an empty item picture.
+A tag lists items, not particular stacks. To deliberately add another layout slot, drag the item onto the tag's sidebar row or use the layout editor's search or paste actions. Items that stack in the bank show the same stack in every slot. Other repeated items use their next available stack, with stocked stacks before placeholders; extra slots show an empty item picture.
 
 To remove an item, view the tag, right-click the item, and choose **Remove from**.
 
