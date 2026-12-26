@@ -107,7 +107,7 @@ function TagMenus:AddItemEntries(menu, item)
     local session = app.select.session
     if session ~= nil then
         local current = function() return app.ext == ext and app.select.session == session end
-        MenuEntries.AddDefault(menu, { label = app.select:Label(),
+        MenuEntries.AddDefault(menu, { label = app.select:Label(item.objectID),
             subject = Text.plain(ObjectConfig.DisplayName(item.objectID) or "Item"),
             action = self:Defer(current, function() app.select:Picked(session, item.objectID) end) })
         return
